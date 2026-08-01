@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>网址收藏夹</title>
+  <script src="https://glass.goose.cc.cd/liquid-glass.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -31,6 +32,7 @@
       background-attachment: fixed;
       min-height: 100vh;
       color: #1a1a2e;
+      line-height: 1.5;
       overflow-x: hidden;
       position: relative;
       animation: bgBreathe 12s ease-in-out infinite;
@@ -151,7 +153,7 @@
       display: flex; align-items: center; gap: 7px;
     }
     .input-tab:hover { color: rgba(0,0,0,0.60); transform: scale(1.03); }
-    .input-tab:active { transform: scale(0.92); transition-duration: .08s; }
+    .input-tab:active { transform: scale(0.95); transition-duration: .08s; }
     .input-tab.active { color: rgba(0,0,0,0.82); }
     .input-tab .tab-dot {
       width: 7px; height: 7px; border-radius: 50%;
@@ -181,7 +183,7 @@
     }
     .form-row input::placeholder {
       color: rgba(0,0,0,0.22);
-      transition: all .35s var(--spring-soft);
+      transition: opacity .35s var(--spring-soft), transform .35s var(--spring-soft);
     }
     /* ── 聚焦时 placeholder 淡出滑开 ── */
     .form-row input:focus::placeholder {
@@ -268,7 +270,7 @@
       border-radius: 14px; font-size: 14px; font-weight: 700;
       cursor: pointer; white-space: nowrap; position: relative; overflow: hidden;
       box-shadow: 0 2px 8px rgba(0,0,0,0.035), inset 0 1px 0 rgba(255,255,255,0.8);
-      transition: all .3s var(--spring);
+      transition: transform .3s var(--spring), background .3s var(--spring), box-shadow .3s var(--spring), border-color .3s var(--spring);
       animation: pulseGlow 3.5s ease-in-out infinite;
     }
     .btn-add:hover {
@@ -277,7 +279,7 @@
       transform: translateY(-2px) scale(1.04);
       animation: none;
     }
-    .btn-add:active { transform: scale(0.92); background: rgba(255,255,255,0.28); transition-duration: .08s; }
+    .btn-add:active { transform: scale(0.95); background: rgba(255,255,255,0.28); transition-duration: .08s; }
     .btn-add .ripple {
       position: absolute; border-radius: 50%;
       background: rgba(26,115,232,0.22);
@@ -292,7 +294,7 @@
       background: rgba(255,255,255,0.38); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       color: rgba(0,0,0,0.48); font-size: 12px; font-weight: 700;
       padding: 4px 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.50);
-      transition: all 0.4s var(--spring);
+      transition: transform 0.4s var(--spring), color 0.4s var(--spring), background 0.4s var(--spring);
     }
 
     .bookmark-grid {
@@ -308,22 +310,19 @@
       --mx: 50%; --my: 50%;
       --float-dur: 5.5s; --float-delay: 0s;
       position: relative;
-      background:
-        radial-gradient(circle 170px at var(--mx) var(--my), rgba(255,255,255,0.16) 0%, transparent 100%),
-        rgba(255,255,255,0.08);
-      backdrop-filter: blur(30px) saturate(200%) brightness(1.06);
-      -webkit-backdrop-filter: blur(30px) saturate(200%) brightness(1.06);
-      border: 1px solid rgba(255,255,255,0.30);
-      border-radius: 24px;
+      /* scroll-container 风格：透明表面，无模糊，仅 vibrancy + lens */
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(0px) saturate(150%) brightness(1.03);
+      -webkit-backdrop-filter: blur(0px) saturate(150%) brightness(1.03);
+      border: 1px solid rgba(255,255,255,0.45);
+      border-radius: 32px;
       padding: 18px 18px 14px;
       display: flex; flex-direction: column; gap: 8px;
       overflow: hidden; cursor: pointer;
+      /* 无外阴影，仅边缘高光 */
       box-shadow:
-        0 2px 4px rgba(0,0,0,0.012),
-        0 8px 24px rgba(0,0,0,0.035),
-        0 24px 48px rgba(0,0,0,0.020),
-        inset 0 1.5px 0 rgba(255,255,255,0.60),
-        inset 0 -1px 0 rgba(255,255,255,0.08);
+        inset 0 1px 0 rgba(255,255,255,0.55),
+        inset 0 -1px 0 rgba(255,255,255,0.06);
       will-change: transform;
       transform-style: preserve-3d; perspective: 900px;
       /* 入场 + 浮动 + 筛选 */
@@ -388,7 +387,7 @@
 
     /* ── 按压 ── */
     .bookmark-card:active {
-      transform: scale(0.91) rotateX(1.5deg) !important;
+      transform: scale(0.96) rotateX(1deg) !important;
       background:
         radial-gradient(circle 100px at var(--mx) var(--my), rgba(255,255,255,0.10) 0%, transparent 100%),
         rgba(255,255,255,0.06);
@@ -454,13 +453,13 @@
       background: rgba(255,190,190,0.16); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
       border: 1px solid rgba(229,57,53,0.10); color: rgba(200,30,30,0.50);
       border-radius: 10px; padding: 5px 14px; font-size: 11px; font-weight: 600; cursor: pointer;
-      transition: all .3s var(--spring); position: relative; overflow: hidden;
+      transition: transform .3s var(--spring), background .3s var(--spring), color .3s var(--spring), border-color .3s var(--spring); position: relative; overflow: hidden;
     }
     .btn-delete:hover {
       background: rgba(229,57,53,0.09); border-color: rgba(229,57,53,0.28); color: #c62828;
       transform: scale(1.10); box-shadow: 0 3px 14px rgba(229,57,53,0.13);
     }
-    .btn-delete:active { transform: scale(0.85); transition-duration: .06s; }
+    .btn-delete:active { transform: scale(0.94); transition-duration: .06s; }
 
     /* 空状态 */
     .empty-state {
@@ -617,7 +616,7 @@
       font-size: 20px;
       filter: none;
     }
-    header h1 { font-size: 21px; letter-spacing: 0; color: rgba(18,22,32,0.86); }
+    header h1 { font-size: 21px; letter-spacing: -0.01em; color: rgba(18,22,32,0.86); }
     header .subtitle { color: var(--apple-muted); opacity: 1; }
 
     main { max-width: 980px; }
@@ -1033,8 +1032,13 @@
     }
     .bookmark-card.motion-removing {
       pointer-events: none;
-      animation: appleCardRemove .28s cubic-bezier(.32,.72,.24,1) forwards !important;
+      animation: appleCardRemove .34s cubic-bezier(.32,.72,.24,1) forwards !important;
       transform-origin: 50% 54%;
+    }
+    .bookmark-card.motion-shifting {
+      pointer-events: none;
+      z-index: 3;
+      will-change: translate;
     }
     .bookmark-grid.motion-settle {
       animation: appleGridSettle .38s cubic-bezier(.2,.92,.26,1) both;
@@ -1055,9 +1059,9 @@
       100% { filter: brightness(1) saturate(1); }
     }
     @keyframes appleCardRemove {
-      0%   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0) saturate(1); }
-      45%  { opacity: 0.86; transform: translateY(-2px) scale(0.985); filter: blur(0.2px) saturate(1.08); }
-      100% { opacity: 0; transform: translateY(10px) scale(0.94); filter: blur(8px) saturate(0.9); }
+      0%   { opacity: 1;    filter: blur(0);    transform: scale(1); }
+      55%  { opacity: 0.5;  filter: blur(7px);  transform: scale(1.02); }
+      100% { opacity: 0;    filter: blur(14px); transform: scale(1.04); }
     }
     @keyframes appleGridSettle {
       0%   { transform: translateY(6px); filter: saturate(1.03); }
@@ -1070,27 +1074,41 @@
       100% { transform: translateX(4%) scaleX(1); filter: blur(2px); }
     }
 
-    /* iOS 26 clear liquid glass tuning */
+    /* Apple Liquid Glass - final material pass */
     :root {
-      --liquid-surface: rgba(255,255,255,0.050);
-      --liquid-surface-strong: rgba(255,255,255,0.105);
-      --liquid-surface-hover: rgba(255,255,255,0.135);
-      --liquid-stroke: rgba(255,255,255,0.50);
-      --liquid-stroke-hot: rgba(255,255,255,0.86);
-      --liquid-edge-dark: rgba(46, 60, 82, 0.105);
-      --liquid-shadow: 0 16px 42px rgba(32,42,64,0.075), 0 1px 5px rgba(32,42,64,0.035);
-      --liquid-inset: inset 0 1px 0 rgba(255,255,255,0.86), inset 0 -1px 0 rgba(46,60,82,0.075);
+      --liquid-surface: rgba(255,255,255,0.055);
+      --liquid-surface-strong: rgba(255,255,255,0.12);
+      --liquid-surface-hover: rgba(255,255,255,0.095);
+      --liquid-stroke: rgba(255,255,255,0.60);
+      --liquid-stroke-hot: rgba(255,255,255,0.88);
+      --liquid-edge-dark: rgba(28,39,58,0.14);
+      --liquid-shadow: 0 18px 46px rgba(35,45,64,0.10), 0 2px 8px rgba(35,45,64,0.05);
+      --liquid-inset:
+        inset 2px -2px 1px -1px rgba(255,255,255,0.74),
+        inset -2px 2px 1px -1px rgba(255,255,255,0.62),
+        inset 0 0 2px rgba(28,39,58,0.14);
     }
 
     body {
       background:
-        radial-gradient(circle 560px at var(--liquid-x) var(--liquid-y), rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.18) 38%, transparent 68%),
-        radial-gradient(circle 720px at calc(100% - var(--liquid-x)) calc(100% - var(--liquid-y)), rgba(142,190,255,0.16), transparent 64%),
-        linear-gradient(145deg, #fcfdff 0%, #edf3fa 34%, #ffffff 64%, #edf5fb 100%);
+        radial-gradient(ellipse 72% 62% at var(--liquid-x) var(--liquid-y), rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.20) 48%, transparent 72%),
+        radial-gradient(ellipse 78% 70% at calc(100% - var(--liquid-x)) calc(100% - var(--liquid-y)), rgba(155,199,255,0.22), transparent 66%),
+        linear-gradient(145deg, #f8f9fb 0%, #e7eef7 35%, #fbfcfd 66%, #e8f0f6 100%);
     }
     body::before {
-      opacity: 0.54;
-      filter: none;
+      background:
+        linear-gradient(112deg, transparent 0 28%, rgba(255,255,255,0.38) 36%, transparent 46% 100%),
+        linear-gradient(26deg, transparent 0 44%, rgba(116,177,255,0.09) 50%, transparent 62% 100%),
+        repeating-linear-gradient(104deg, rgba(255,255,255,0.08) 0 1px, transparent 1px 28px);
+      opacity: 0.42;
+      filter: blur(0.2px);
+    }
+    #cursor-glow {
+      background: radial-gradient(circle 520px at var(--glow-x) var(--glow-y), rgba(255,255,255,0.32) 0%, rgba(125,181,255,0.09) 42%, transparent 72%);
+    }
+    .particle {
+      opacity: 0.42;
+      filter: blur(0.5px);
     }
 
     header,
@@ -1111,182 +1129,385 @@
 
     header {
       background:
-        linear-gradient(180deg, rgba(255,255,255,0.20), rgba(255,255,255,0.065)),
+        linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.055)),
         rgba(255,255,255,0.045);
-      backdrop-filter: blur(18px) saturate(260%) contrast(1.20) brightness(1.12);
-      -webkit-backdrop-filter: blur(18px) saturate(260%) contrast(1.20) brightness(1.12);
-      border-bottom-color: rgba(255,255,255,0.68);
-      box-shadow: 0 10px 28px rgba(30,38,58,0.055), inset 0 1px 0 rgba(255,255,255,0.92), inset 0 -1px 0 var(--liquid-edge-dark);
+      backdrop-filter: blur(16px) saturate(180%) contrast(1.06) brightness(1.06);
+      -webkit-backdrop-filter: blur(16px) saturate(180%) contrast(1.06) brightness(1.06);
+      border-bottom-color: rgba(255,255,255,0.72);
+      box-shadow:
+        0 10px 28px rgba(28,39,58,0.07),
+        inset 0 1px 0 rgba(255,255,255,0.94),
+        inset 0 -1px 0 rgba(28,39,58,0.09);
     }
     header .icon {
-      background: rgba(255,255,255,0.075);
-      border-color: rgba(255,255,255,0.58);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.88), inset 0 -1px 0 var(--liquid-edge-dark), 0 7px 16px rgba(28,36,54,0.045);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.20), rgba(255,255,255,0.03)),
+        rgba(255,255,255,0.055);
+      border-color: rgba(255,255,255,0.66);
+      box-shadow: var(--liquid-inset), 0 7px 18px rgba(28,39,58,0.08);
     }
 
     .add-card,
     .bookmark-card,
     .list-header,
     .empty-state {
+      position: relative;
+      isolation: isolate;
       background:
-        radial-gradient(circle 260px at var(--liquid-x) var(--liquid-y), rgba(255,255,255,0.20), transparent 66%),
-        linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.026) 48%, rgba(255,255,255,0.072)),
-        rgba(255,255,255,0.034);
-      backdrop-filter: blur(18px) saturate(280%) contrast(1.24) brightness(1.12);
-      -webkit-backdrop-filter: blur(18px) saturate(280%) contrast(1.24) brightness(1.12);
-      border-color: rgba(255,255,255,0.54);
+        radial-gradient(circle 300px at var(--liquid-x) var(--liquid-y), rgba(255,255,255,0.16), transparent 68%),
+        linear-gradient(135deg, rgba(255,255,255,0.105), transparent 34%, transparent 66%, rgba(255,255,255,0.065)),
+        var(--liquid-surface);
+      backdrop-filter: blur(10px) saturate(185%) contrast(1.06) brightness(1.07);
+      -webkit-backdrop-filter: blur(10px) saturate(185%) contrast(1.06) brightness(1.07);
+      border-color: var(--liquid-stroke);
       box-shadow:
         var(--liquid-shadow),
-        inset 0 1px 0 rgba(255,255,255,0.88),
-        inset 0 -1px 0 var(--liquid-edge-dark),
-        inset 1px 0 0 rgba(255,255,255,0.18),
-        inset -1px 0 0 rgba(46,60,82,0.045);
+        var(--liquid-inset),
+        inset 6px -6px 1px -6px rgba(255,255,255,0.48),
+        inset -6px 6px 1px -6px rgba(255,255,255,0.42);
     }
     .add-card::before,
     .bookmark-card::before,
     .list-header::before,
     .empty-state::before {
       background:
-        radial-gradient(ellipse 70% 38% at 50% 0%, rgba(255,255,255,0.48), rgba(255,255,255,0.075) 48%, transparent 78%),
-        radial-gradient(circle 180px at var(--liquid-x) var(--liquid-y), rgba(255,255,255,0.28), transparent 70%);
-      opacity: 0.68;
-      filter: none;
+        linear-gradient(135deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.12) 12%, transparent 26%, transparent 72%, rgba(255,255,255,0.09) 88%, rgba(255,255,255,0.52) 100%),
+        radial-gradient(ellipse 76% 42% at 50% -8%, rgba(255,255,255,0.38), rgba(255,255,255,0.055) 52%, transparent 78%);
+      opacity: 0.72;
+      mix-blend-mode: screen;
+      filter: blur(0.15px);
     }
     .add-card::after,
-    .list-header::after {
-      background: linear-gradient(120deg, rgba(255,255,255,0.96), rgba(95,165,255,0.22), rgba(255,255,255,0.10), rgba(126,236,204,0.18), rgba(255,255,255,0.88));
-      opacity: 0.66;
+    .bookmark-card::after,
+    .list-header::after,
+    .empty-state::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      z-index: 1;
+      padding: 1px;
+      border-radius: inherit;
+      pointer-events: none;
+      background: conic-gradient(from 138deg, rgba(255,255,255,0.92), rgba(159,205,255,0.28), rgba(255,255,255,0.16), rgba(161,240,219,0.18), rgba(255,255,255,0.84));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.74;
     }
     .add-card:hover,
     .list-header:hover,
     .bookmark-card:hover {
       background:
-        radial-gradient(circle 300px at var(--liquid-x) var(--liquid-y), rgba(255,255,255,0.28), transparent 68%),
-        linear-gradient(145deg, rgba(255,255,255,0.205), rgba(255,255,255,0.035) 50%, rgba(255,255,255,0.095)),
-        rgba(255,255,255,0.052);
-      border-color: rgba(255,255,255,0.90);
+        radial-gradient(circle 320px at var(--liquid-x) var(--liquid-y), rgba(255,255,255,0.24), transparent 68%),
+        linear-gradient(135deg, rgba(255,255,255,0.15), transparent 34%, transparent 66%, rgba(255,255,255,0.09)),
+        var(--liquid-surface-hover);
+      border-color: var(--liquid-stroke-hot);
       box-shadow:
-        0 22px 54px rgba(30,38,58,0.095),
-        0 2px 8px rgba(30,38,58,0.04),
-        inset 0 1.5px 0 rgba(255,255,255,0.96),
-        inset 0 -1px 0 rgba(46,60,82,0.09),
-        inset 1px 0 0 rgba(255,255,255,0.24),
-        inset -1px 0 0 rgba(46,60,82,0.055);
+        0 24px 58px rgba(35,45,64,0.13),
+        0 3px 10px rgba(35,45,64,0.06),
+        inset 2px -2px 1px -1px rgba(255,255,255,0.88),
+        inset -2px 2px 1px -1px rgba(255,255,255,0.76),
+        inset 0 0 2px rgba(28,39,58,0.16);
+    }
+    .add-card:hover::before,
+    .bookmark-card:hover::before,
+    .list-header:hover::before {
+      opacity: 0.94;
+    }
+    .add-card:hover::after,
+    .bookmark-card:hover::after,
+    .list-header:hover::after {
+      opacity: 0.92;
     }
 
     .input-tabs {
       background:
-        radial-gradient(circle 150px at var(--tab-glow-x) 0%, rgba(255,255,255,0.20), transparent 68%),
-        linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.035)),
-        rgba(255,255,255,0.038);
-      border-color: rgba(255,255,255,0.58);
-      box-shadow: 0 12px 26px rgba(28,36,54,0.055), inset 0 1px 0 rgba(255,255,255,0.82), inset 0 -1px 0 var(--liquid-edge-dark);
-      backdrop-filter: blur(16px) saturate(280%) contrast(1.20) brightness(1.12);
-      -webkit-backdrop-filter: blur(16px) saturate(280%) contrast(1.20) brightness(1.12);
+        radial-gradient(circle 160px at var(--tab-glow-x) 0%, rgba(255,255,255,0.22), transparent 68%),
+        linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.025)),
+        rgba(255,255,255,0.055);
+      border-color: rgba(255,255,255,0.62);
+      box-shadow: var(--liquid-inset), 0 11px 26px rgba(28,39,58,0.08);
+      backdrop-filter: blur(10px) saturate(185%) contrast(1.05) brightness(1.06);
+      -webkit-backdrop-filter: blur(10px) saturate(185%) contrast(1.05) brightness(1.06);
     }
     .input-tabs::before {
-      opacity: 0.56;
+      opacity: 0.66;
       background:
-        radial-gradient(ellipse 74% 58% at 50% -18%, rgba(255,255,255,0.46), rgba(255,255,255,0.07) 48%, transparent 78%),
-        linear-gradient(115deg, transparent 18%, rgba(255,255,255,0.10) 48%, transparent 82%);
+        radial-gradient(ellipse 74% 58% at 50% -18%, rgba(255,255,255,0.48), rgba(255,255,255,0.05) 50%, transparent 78%),
+        linear-gradient(135deg, rgba(255,255,255,0.34), transparent 18%, transparent 82%, rgba(255,255,255,0.24));
     }
     .input-tab-indicator {
       background:
-        radial-gradient(circle 110px at var(--liquid-x) var(--liquid-y), rgba(255,255,255,0.50), transparent 68%),
-        linear-gradient(145deg, rgba(255,255,255,0.22), rgba(255,255,255,0.052) 58%, rgba(255,255,255,0.14)),
-        rgba(255,255,255,0.078);
-      border-color: rgba(255,255,255,0.82);
+        radial-gradient(circle 120px at var(--liquid-x) var(--liquid-y), rgba(255,255,255,0.46), transparent 68%),
+        linear-gradient(135deg, rgba(255,255,255,0.21), rgba(255,255,255,0.055) 58%, rgba(255,255,255,0.14)),
+        rgba(255,255,255,0.11);
+      border-color: rgba(255,255,255,0.86);
       box-shadow:
-        0 10px 24px rgba(24,32,50,0.09),
-        0 1px 2px rgba(24,32,50,0.045),
-        inset 0 1px 0 rgba(255,255,255,0.96),
-        inset 0 -1px 0 var(--liquid-edge-dark);
-      backdrop-filter: blur(14px) saturate(300%) contrast(1.25) brightness(1.14);
-      -webkit-backdrop-filter: blur(14px) saturate(300%) contrast(1.25) brightness(1.14);
+        0 10px 24px rgba(24,32,50,0.11),
+        inset 2px -2px 1px -1px rgba(255,255,255,0.86),
+        inset -2px 2px 1px -1px rgba(255,255,255,0.78),
+        inset 0 0 2px rgba(28,39,58,0.15);
+      backdrop-filter: blur(8px) saturate(190%) contrast(1.06) brightness(1.08);
+      -webkit-backdrop-filter: blur(8px) saturate(190%) contrast(1.06) brightness(1.08);
     }
-    .input-tab-indicator::before { opacity: 0.70; }
-    .input-tab-indicator::after { opacity: 0.54; }
+    .input-tab-indicator::before { opacity: 0.78; }
+    .input-tab-indicator::after { opacity: 0.42; }
 
     .form-row input {
-      background: rgba(255,255,255,0.052);
-      border-color: rgba(255,255,255,0.52);
-      backdrop-filter: blur(14px) saturate(260%) contrast(1.18) brightness(1.10);
-      -webkit-backdrop-filter: blur(14px) saturate(260%) contrast(1.18) brightness(1.10);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.78), inset 0 -1px 0 rgba(46,60,82,0.060), 0 8px 18px rgba(30,38,58,0.035);
+      background: rgba(255,255,255,0.075);
+      border-color: rgba(255,255,255,0.62);
+      backdrop-filter: blur(9px) saturate(175%) contrast(1.04) brightness(1.05);
+      -webkit-backdrop-filter: blur(9px) saturate(175%) contrast(1.04) brightness(1.05);
+      box-shadow:
+        inset 1.5px -1.5px 1px -1px rgba(255,255,255,0.68),
+        inset -1.5px 1.5px 1px -1px rgba(255,255,255,0.58),
+        inset 0 0 2px rgba(28,39,58,0.11),
+        0 8px 20px rgba(28,39,58,0.055);
     }
     .form-row input:focus,
     .form-row.focus-name #input-name,
     .form-row.focus-url #input-url {
-      background: rgba(255,255,255,0.105);
-      border-color: rgba(255,255,255,0.88);
-      box-shadow: 0 0 0 3px rgba(0,122,255,0.06), 0 13px 28px rgba(30,38,58,0.060), inset 0 1px 0 rgba(255,255,255,0.92), inset 0 -1px 0 rgba(46,60,82,0.07);
+      background: rgba(255,255,255,0.14);
+      border-color: rgba(255,255,255,0.92);
+      box-shadow: 0 0 0 3px rgba(0,122,255,0.085), 0 13px 30px rgba(28,39,58,0.08), var(--liquid-inset);
     }
     .form-row.focus-name #input-url,
     .form-row.focus-url #input-name {
-      background: rgba(255,255,255,0.032);
-      border-color: rgba(255,255,255,0.34);
-      opacity: 0.84;
+      background: rgba(255,255,255,0.035);
+      border-color: rgba(255,255,255,0.40);
+      opacity: 0.78;
     }
 
     .btn-add,
     .btn-delete,
     .count-badge {
-      backdrop-filter: blur(14px) saturate(280%) contrast(1.18) brightness(1.12);
-      -webkit-backdrop-filter: blur(14px) saturate(280%) contrast(1.18) brightness(1.12);
+      backdrop-filter: blur(8px) saturate(180%) contrast(1.05) brightness(1.06);
+      -webkit-backdrop-filter: blur(8px) saturate(180%) contrast(1.05) brightness(1.06);
     }
     .btn-add,
     .count-badge {
-      background: rgba(255,255,255,0.070);
-      border-color: rgba(255,255,255,0.62);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.86), inset 0 -1px 0 rgba(46,60,82,0.070), 0 9px 20px rgba(30,38,58,0.045);
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(255,255,255,0.68);
+      box-shadow: var(--liquid-inset), 0 9px 22px rgba(28,39,58,0.075);
     }
     .btn-add:hover {
-      background: rgba(255,255,255,0.13);
-      border-color: rgba(255,255,255,0.88);
+      background: rgba(255,255,255,0.16);
+      border-color: rgba(255,255,255,0.92);
     }
     .btn-delete {
-      background: rgba(255,255,255,0.048);
-      border-color: rgba(255,255,255,0.46);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.72), inset 0 -1px 0 rgba(46,60,82,0.055);
+      background: rgba(255,255,255,0.065);
+      border-color: rgba(255,255,255,0.55);
+      box-shadow: var(--liquid-inset);
     }
     .btn-delete:hover {
-      background: rgba(255,255,255,0.12);
-      border-color: rgba(255,255,255,0.78);
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.84);
     }
 
     .bookmark-card {
       background:
-        radial-gradient(circle 170px at var(--mx) var(--my), rgba(255,255,255,0.26), transparent 72%),
-        radial-gradient(circle 260px at var(--liquid-x) var(--liquid-y), rgba(255,255,255,0.145), transparent 70%),
-        linear-gradient(145deg, rgba(255,255,255,0.15), rgba(255,255,255,0.030) 56%, rgba(255,255,255,0.075)),
-        rgba(255,255,255,0.036);
-      border-color: rgba(255,255,255,0.52);
+        radial-gradient(circle 190px at var(--mx) var(--my), rgba(255,255,255,0.20), transparent 72%),
+        linear-gradient(135deg, rgba(255,255,255,0.11), transparent 34%, transparent 66%, rgba(255,255,255,0.065)),
+        rgba(255,255,255,0.055);
+      border-color: rgba(255,255,255,0.62);
       box-shadow:
-        0 18px 44px rgba(28,36,54,0.070),
-        0 1px 6px rgba(28,36,54,0.035),
-        inset 0 1.5px 0 rgba(255,255,255,0.82),
-        inset 0 -1px 0 rgba(46,60,82,0.070),
-        inset 1px 0 0 rgba(255,255,255,0.16),
-        inset -1px 0 0 rgba(46,60,82,0.045);
+        0 18px 46px rgba(35,45,64,0.105),
+        0 2px 8px rgba(35,45,64,0.05),
+        inset 2px -2px 1px -1px rgba(255,255,255,0.76),
+        inset -2px 2px 1px -1px rgba(255,255,255,0.66),
+        inset 6px -6px 1px -6px rgba(255,255,255,0.48),
+        inset -6px 6px 1px -6px rgba(255,255,255,0.42),
+        inset 0 0 2px rgba(28,39,58,0.14);
     }
     .bookmark-card::before {
-      opacity: 0.58;
+      background:
+        radial-gradient(ellipse 190px 120px at var(--mx) var(--my), rgba(255,255,255,0.52), rgba(255,255,255,0.08) 42%, transparent 72%),
+        linear-gradient(135deg, rgba(255,255,255,0.68), rgba(255,255,255,0.10) 12%, transparent 27%, transparent 74%, rgba(255,255,255,0.08) 88%, rgba(255,255,255,0.46));
+      opacity: 0.55;
     }
     .bookmark-card::after {
-      opacity: 0.34;
-      background: conic-gradient(from calc(var(--mx) * 3.6deg), rgba(255,255,255,0.62), rgba(94,162,255,0.26), rgba(126,236,204,0.22), rgba(255,255,255,0.46));
+      opacity: 0.72;
+      background: conic-gradient(from calc(var(--mx) * 3.6deg), rgba(255,255,255,0.94), rgba(106,176,255,0.30), rgba(255,255,255,0.14), rgba(133,235,207,0.20), rgba(255,255,255,0.82));
     }
     .bookmark-card:hover {
       background:
-        radial-gradient(circle 190px at var(--mx) var(--my), rgba(255,255,255,0.34), transparent 74%),
-        radial-gradient(circle 300px at var(--liquid-x) var(--liquid-y), rgba(255,255,255,0.20), transparent 70%),
-        linear-gradient(145deg, rgba(255,255,255,0.20), rgba(255,255,255,0.040) 58%, rgba(255,255,255,0.095)),
-        rgba(255,255,255,0.052);
-      border-color: rgba(255,255,255,0.92);
+        radial-gradient(circle 210px at var(--mx) var(--my), rgba(255,255,255,0.27), transparent 74%),
+        linear-gradient(135deg, rgba(255,255,255,0.15), transparent 34%, transparent 66%, rgba(255,255,255,0.09)),
+        rgba(255,255,255,0.095);
+      border-color: rgba(255,255,255,0.94);
     }
     .shimmer-layer {
-      opacity: 0.48;
-      filter: none;
+      background: radial-gradient(circle 145px at var(--mx) var(--my), rgba(255,255,255,0.38), transparent 72%);
+      background-size: 100% 100%;
+      animation: none;
+      opacity: 0.34;
+      filter: blur(0.3px);
+      mix-blend-mode: screen;
+    }
+    .bookmark-card:hover .shimmer-layer { opacity: 0.66; }
+    .favicon {
+      background: rgba(255,255,255,0.10);
+      border-color: rgba(255,255,255,0.62);
+      box-shadow: var(--liquid-inset), 0 6px 16px rgba(28,39,58,0.08);
+    }
+
+    /* Apple-style draggable liquid segmented control */
+    .input-tabs {
+      --indicator-light-x: 50%;
+      --drag-stretch: 1;
+      --drag-squash: 1;
+      --drag-skew: 0deg;
+      --trail-left: 5px;
+      --trail-width: 0px;
+      --trail-origin: 0% 50%;
+      --drag-left: 5px;
+      --drag-width: 0px;
+      padding: 5px;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      background:
+        radial-gradient(circle 150px at var(--tab-glow-x) -12%, rgba(255,255,255,0.88), transparent 72%),
+        linear-gradient(180deg, rgba(255,255,255,0.44), rgba(255,255,255,0.13)),
+        rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.82);
+      box-shadow:
+        0 12px 30px rgba(35,45,64,0.10),
+        inset 2px -2px 1px -1px rgba(255,255,255,0.72),
+        inset -2px 2px 1px -1px rgba(255,255,255,0.82),
+        inset 0 0 2px rgba(28,39,58,0.12);
+      backdrop-filter: blur(12px) saturate(180%) contrast(1.06) brightness(1.08);
+      -webkit-backdrop-filter: blur(12px) saturate(180%) contrast(1.06) brightness(1.08);
+    }
+    .input-tabs::before {
+      opacity: 0.82;
+      background:
+        radial-gradient(ellipse 76% 66% at 50% -16%, rgba(255,255,255,0.76), rgba(255,255,255,0.10) 50%, transparent 80%),
+        linear-gradient(135deg, rgba(255,255,255,0.42), transparent 22%, transparent 78%, rgba(255,255,255,0.26));
+    }
+    .input-tabs::after {
+      inset: auto;
+      left: var(--trail-left);
+      top: 5px;
+      width: var(--trail-width);
+      height: calc(100% - 10px);
+      border-radius: 999px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.08), rgba(255,255,255,0.46), rgba(255,255,255,0.08)),
+        rgba(172,214,255,0.10);
+      transform-origin: var(--trail-origin);
+      filter: blur(6px);
+    }
+    .input-tab-indicator {
+      pointer-events: none;
+      z-index: 3;
+      transform-origin: 50% 50%;
+      background:
+        radial-gradient(circle 110px at var(--indicator-light-x) 0%, rgba(255,255,255,0.96), transparent 68%),
+        linear-gradient(145deg, rgba(255,255,255,0.42), rgba(255,255,255,0.09) 52%, rgba(255,255,255,0.25)),
+        rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.94);
+      box-shadow:
+        0 10px 25px rgba(27,37,55,0.14),
+        0 1px 2px rgba(27,37,55,0.06),
+        inset 2px -2px 1px -1px rgba(255,255,255,0.92),
+        inset -2px 2px 1px -1px rgba(255,255,255,0.96),
+        inset 0 -1px 1px rgba(28,39,58,0.13),
+        inset 0 0 2px rgba(28,39,58,0.11);
+      backdrop-filter: blur(9px) saturate(195%) contrast(1.07) brightness(1.10);
+      -webkit-backdrop-filter: blur(9px) saturate(195%) contrast(1.07) brightness(1.10);
+      transition:
+        left .56s cubic-bezier(.20,.92,.22,1),
+        width .56s cubic-bezier(.20,.92,.22,1),
+        height .56s cubic-bezier(.20,.92,.22,1),
+        top .56s cubic-bezier(.20,.92,.22,1),
+        box-shadow .26s ease,
+        filter .26s ease;
+    }
+    .input-tab-indicator::before {
+      opacity: 0.94;
+      background:
+        radial-gradient(ellipse 74% 54% at var(--indicator-light-x) -4%, rgba(255,255,255,0.90), rgba(255,255,255,0.10) 58%, transparent 82%),
+        linear-gradient(132deg, rgba(255,255,255,0.74), rgba(255,255,255,0.10) 16%, transparent 35%, transparent 70%, rgba(255,255,255,0.22));
+    }
+    .input-tab-indicator::after {
+      opacity: 0.58;
+      background: conic-gradient(from 155deg, rgba(255,255,255,0.90), rgba(113,181,255,0.30), rgba(255,255,255,0.15), rgba(146,235,211,0.22), rgba(255,255,255,0.82));
+    }
+    .input-tab {
+      padding: 9px 20px;
+      color: rgba(18,22,32,0.54);
+      transition: color .28s ease, transform .42s cubic-bezier(.18,1.18,.24,1), filter .28s ease;
+    }
+    .input-tab:hover { color: rgba(18,22,32,0.76); }
+    .input-tab:focus-visible {
+      outline: 2px solid rgba(0,122,255,0.38);
+      outline-offset: -2px;
+    }
+    .input-tab.active {
+      color: rgba(14,18,27,0.94);
+      filter: drop-shadow(0 1px 0 rgba(255,255,255,0.72));
+      transform: none;
+    }
+    .input-tab .tab-dot { opacity: 0.52; }
+    .input-tab.active .tab-dot {
+      opacity: 1;
+      box-shadow: 0 0 8px currentColor, 0 0 16px rgba(74,144,217,0.20);
+    }
+    .input-tabs.is-pressing { cursor: grabbing; }
+    .input-tabs.is-dragging {
+      cursor: grabbing;
+    }
+    .input-tabs.is-dragging::after {
+      left: var(--drag-left);
+      width: var(--drag-width);
+      opacity: 0.42;
+      animation: none;
+      transform: none;
+    }
+    .input-tabs.is-dragging .input-tab-indicator {
+      animation: none !important;
+      transition: none !important;
+      transform: scaleX(var(--drag-stretch)) scaleY(var(--drag-squash)) skewX(var(--drag-skew));
+      filter: brightness(1.08) saturate(1.08);
+      box-shadow:
+        0 14px 32px rgba(27,37,55,0.17),
+        inset 2px -2px 1px -1px rgba(255,255,255,0.94),
+        inset -2px 2px 1px -1px rgba(255,255,255,0.98),
+        inset 0 -1px 1px rgba(28,39,58,0.14),
+        inset 0 0 2px rgba(28,39,58,0.12);
+    }
+    .input-tabs.is-dragging .input-tab.active {
+      transform: none;
+      animation: none;
+    }
+    .input-tabs.liquid-switching .input-tab-indicator {
+      animation: iosLiquidTabSettle .62s cubic-bezier(.20,.90,.22,1) both;
+    }
+    .input-tabs.liquid-switching::after {
+      animation: iosLiquidTabTrail .54s cubic-bezier(.20,.88,.22,1) both;
+    }
+    .input-tabs.liquid-switching .input-tab.active {
+      animation: iosLiquidTabLabel .34s cubic-bezier(.20,.90,.22,1) both;
+    }
+    @keyframes iosLiquidTabSettle {
+      0%   { transform: scaleX(1) scaleY(1); }
+      34%  { transform: scaleX(1.16) scaleY(0.93); }
+      62%  { transform: scaleX(0.965) scaleY(1.035); }
+      82%  { transform: scaleX(1.018) scaleY(0.99); }
+      100% { transform: translateX(0) scaleX(1) scaleY(1); }
+    }
+    @keyframes iosLiquidTabTrail {
+      0%   { opacity: 0; transform: scaleX(0.18); }
+      30%  { opacity: 0.50; transform: scaleX(1); }
+      68%  { opacity: 0.22; transform: scaleX(0.94); }
+      100% { opacity: 0; transform: scaleX(0.66); }
+    }
+    @keyframes iosLiquidTabLabel {
+      0%   { opacity: 0.72; transform: scale(0.985); }
+      64%  { opacity: 1; transform: scale(1.012); }
+      100% { opacity: 1; transform: scale(1); }
     }
     .motion-flash {
       filter: none;
@@ -1299,6 +1520,228 @@
     .bookmark-card.tilt-reset {
       animation: glassAppear .65s var(--spring-soft) both !important;
     }
+
+    /* ══════════════════════════════════════════════
+       LGGC 液态玻璃统一材料（参考 u7663394/LGGC-liquid-glass）
+       原则：透亮为主、几乎无模糊；玻璃感来自「极淡深色双线边 +
+       双角白高光 + 折射暗边」，而非雾化。保留现有光标高光、
+       shimmer、caustics、SVG 折射与全部动效（仅替换材料）。
+    ══════════════════════════════════════════════ */
+    :root {
+      --lg-blur: 8px;                          /* 生效模糊 = 8px × 0.35 ≈ 2.8px */
+      --lg-saturate: 165%;
+      --lg-border: rgba(255, 255, 255, 0.62);  /* 浅色细边，通透不压暗 */
+      --lg-spec-tl: inset 1.5px -1.5px 1px -1px rgba(255, 255, 255, 0.95);
+      --lg-spec-br: inset -1.5px 1.5px 1px -1px rgba(255, 255, 255, 0.92);
+      --lg-inner: inset 0 1px 2px rgba(255, 255, 255, 0.5);  /* 浅色内高光，不再发灰 */
+      --lg-drop: 0 16px 34px rgba(15, 23, 42, 0.10);
+      --lg-rim: rgba(255, 255, 255, 0.55);     /* 浅色高光折射边（替代黑边） */
+      --lg-rim-blur: 6px;
+    }
+
+    /* 浅色高光折射边（LGGC ::before 的等价实现，用子元素避免占用现有伪元素；浅色描边保证透亮不发黑） */
+    .add-card .glass-rim,
+    .bookmark-card .glass-rim {
+      position: absolute;
+      top: 35%; left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 16px);
+      height: calc(100% - 16px);
+      border: 1px double var(--lg-rim);
+      border-radius: inherit;
+      filter: blur(var(--lg-rim-blur));
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .add-card,
+    .bookmark-card,
+    .list-header,
+    .empty-state,
+    .form-row input,
+    .btn-add,
+    .btn-delete,
+    .count-badge {
+      backdrop-filter: blur(calc(var(--lg-blur) * 0.35)) saturate(var(--lg-saturate));
+      -webkit-backdrop-filter: blur(calc(var(--lg-blur) * 0.35)) saturate(var(--lg-saturate));
+      border: 1px double var(--lg-border);
+      box-shadow: var(--lg-spec-tl), var(--lg-spec-br), var(--lg-inner), var(--lg-drop);
+    }
+
+    header {
+      backdrop-filter: blur(calc(var(--lg-blur) * 0.35)) saturate(var(--lg-saturate));
+      -webkit-backdrop-filter: blur(calc(var(--lg-blur) * 0.35)) saturate(var(--lg-saturate));
+      border-bottom: 1px double var(--lg-border);
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.10), var(--lg-spec-tl), var(--lg-spec-br);
+    }
+
+    .input-tabs {
+      backdrop-filter: blur(calc(var(--lg-blur) * 0.35)) saturate(var(--lg-saturate));
+      -webkit-backdrop-filter: blur(calc(var(--lg-blur) * 0.35)) saturate(var(--lg-saturate));
+      border: 1px double var(--lg-border);
+    }
+
+    /* 指示器由 JS 注入 SVG 折射（backdrop-filter 走内联，这里只统一边框与高光） */
+    .input-tab-indicator {
+      border: 1px double var(--lg-border);
+      box-shadow:
+        0 10px 25px rgba(27, 37, 55, 0.12),
+        var(--lg-spec-tl), var(--lg-spec-br), var(--lg-inner);
+    }
+
+    .btn-add {
+      color: var(--apple-blue);
+      background: rgba(255, 255, 255, 0.10);
+      border-radius: 17px;
+    }
+    .btn-add:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.78);
+    }
+    .count-badge {
+      background: rgba(255, 255, 255, 0.10);
+      color: rgba(18, 22, 32, 0.56);
+    }
+    .btn-delete {
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 59, 48, 0.72);
+    }
+    .btn-delete:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.78);
+    }
+    .form-row input {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 17px;
+    }
+    .form-row input:focus,
+    .form-row.focus-name #input-name,
+    .form-row.focus-url #input-url {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* ═══════════ scroll-container 卡片风格：透明、无模糊、边缘高光 ═══════════ */
+    .bookmark-card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: saturate(150%) brightness(1.04);
+      -webkit-backdrop-filter: saturate(150%) brightness(1.04);
+      border: 1px solid rgba(255,255,255,0.42);
+      border-radius: 32px;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.48),
+        inset 0 -1px 0 rgba(255,255,255,0.04);
+    }
+    .bookmark-card:hover {
+      background: rgba(255,255,255,0.10);
+      border-color: rgba(255,255,255,0.60);
+    }
+
+    /* ═══════════ 长按拖拽排序 ═══════════ */
+    .drag-placeholder {
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .bookmark-card.is-dragging {
+      cursor: grabbing;
+      touch-action: none;
+    }
+    .bookmark-card.is-drag-ghost {
+      opacity: 0.94;
+      box-shadow:
+        0 24px 50px rgba(15,23,42,0.26),
+        0 8px 20px rgba(15,23,42,0.16),
+        inset 0 1px 0 rgba(255,255,255,0.6);
+      transition: box-shadow .18s ease;
+    }
+    .bookmark-grid.is-reordering .bookmark-card:not(.is-dragging) {
+      transition: transform .42s cubic-bezier(.22,1,.36,1), box-shadow .3s ease;
+    }
+
+    /* 兼容：不支持 backdrop-filter 时退化为不透明面板，不破版 */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .add-card, .bookmark-card, .list-header, .empty-state,
+      header, .input-tabs, .form-row input, .btn-add, .btn-delete, .count-badge {
+        backdrop-filter: none; -webkit-backdrop-filter: none;
+        background: rgba(255, 255, 255, 0.92);
+      }
+      .glass-rim { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      /* 全面停用常驻/装饰性关键帧动画，保留内容可读 */
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition-duration: .001ms !important;
+      }
+      /* 中和所有 hover/active 位移与缩放，仅保留 opacity/color 交叉淡入 */
+      .input-tab:hover,
+      .input-tab:active,
+      .btn-add:hover,
+      .btn-add:active,
+      .btn-delete:hover,
+      .btn-delete:active,
+      .bookmark-card:hover,
+      .bookmark-card:active,
+      .bookmark-card:hover .favicon,
+      .bookmark-card:hover .card-url {
+        transform: none !important;
+      }
+      /* 隐藏纯装饰粒子/微光层，去除持续动效残留 */
+      .particle,
+      .shimmer-layer {
+        opacity: 0 !important;
+      }
+    }
+
+    /* 触屏/粗指针设备：hover 无真实意义且位移会“粘住”，仅中和悬停位移与浮起阴影，
+       颜色反馈保持不变以免与 .active 状态冲突，:active 按压反馈完整保留 */
+    @media (hover: none), (pointer: coarse) {
+      .input-tab:hover { transform: none; }
+      .btn-add:hover { transform: none; }
+      .btn-delete:hover { transform: none; box-shadow: none; }
+      .bookmark-card:hover { transform: none; }
+      .bookmark-card:hover .favicon,
+      .bookmark-card:hover .card-url { transform: none; }
+    }
+
+    @media (max-width: 600px) {
+      html,
+      body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+      main,
+      .add-card,
+      .list-header,
+      .bookmark-grid,
+      .bookmark-card,
+      .form-row,
+      .form-row input,
+      .btn-add,
+      .card-top,
+      .card-name,
+      .card-url {
+        min-width: 0;
+        max-width: 100%;
+      }
+      main,
+      .add-card,
+      .list-header,
+      .bookmark-grid,
+      .form-row,
+      .form-row input,
+      .btn-add {
+        width: 100%;
+      }
+      .bookmark-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1318,16 +1761,13 @@
   <!-- 主内容 -->
   <main>
     <div class="add-card" id="add-card">
+      <span class="glass-rim" aria-hidden="true"></span>
       <h2>添加收藏</h2>
-      <div class="input-tabs" id="input-tabs">
-        <div class="input-tab-indicator" id="input-tab-indicator"></div>
-        <div class="input-tab active" data-target="input-name">
-          <span class="tab-dot" style="color:#4A90D9"></span>网站名称
-        </div>
-        <div class="input-tab" data-target="input-url">
-          <span class="tab-dot" style="color:#E85D75"></span>网址
-        </div>
-      </div>
+
+      <liquid-glass id="input-tabs" mode="single-bottom-tabs"
+        wallpaper="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='2' height='2' fill='%23e7eef7'/%3E%3C/svg%3E"
+        style="display:block;width:260px;max-width:100%;height:64px;border-radius:32px;overflow:hidden;box-shadow:0 0 22px 5px rgba(200,210,225,0.28),0 0 48px 18px rgba(220,228,240,0.13);margin-bottom:10px">
+      </liquid-glass>
       <div class="form-row">
         <input id="input-name" type="text" placeholder="网站名称（如：Google）" maxlength="60" />
         <input id="input-url"  type="url"  placeholder="网址（如：https://google.com）" />
@@ -1368,21 +1808,7 @@
         return;
       }
 
-      grid.innerHTML = list.map((item, idx) => {
-        const faviconUrl = getFaviconUrl(item.url);
-        return `
-          <div class="bookmark-card" id="card-${item.id}" style="animation-delay:${idx * 0.04}s, ${idx * 0.04}s">
-            <div class="shimmer-layer"></div>
-            <div class="card-top">
-              <img class="favicon" src="${faviconUrl}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><text y=%2218%22 font-size=%2218%22>🌐</text></svg>'" alt="" />
-              <span class="card-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
-            </div>
-            <a class="card-url" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(item.url)}">${escapeHtml(item.url)}</a>
-            <div class="card-actions">
-              <button class="btn-delete" data-id="${item.id}">删除</button>
-            </div>
-          </div>`;
-      }).join('');
+      grid.innerHTML = list.map((item, idx) => buildCardHTML(item, idx)).join('');
 
       grid.querySelectorAll('.bookmark-card').forEach(card => {
         card.style.setProperty('--float-dur', (4.5 + Math.random() * 3).toFixed(1) + 's');
@@ -1402,6 +1828,22 @@
         playListSettleMotion();
         pendingListMotion = false;
       }
+    }
+
+    function buildCardHTML(item, idx) {
+      const faviconUrl = getFaviconUrl(item.url);
+      return `<div class="bookmark-card" id="card-${item.id}" style="animation-delay:${idx * 0.04}s, ${idx * 0.04}s">
+            <span class="glass-rim" aria-hidden="true"></span>
+            <div class="shimmer-layer"></div>
+            <div class="card-top">
+              <img class="favicon" src="${faviconUrl}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><text y=%2218%22 font-size=%2218%22>🌐</text></svg>'" alt="" />
+              <span class="card-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
+            </div>
+            <a class="card-url" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(item.url)}">${escapeHtml(item.url)}</a>
+            <div class="card-actions">
+              <button class="btn-delete" data-id="${item.id}">删除</button>
+            </div>
+          </div>`;
     }
 
     function getFaviconUrl(url) {
@@ -1481,14 +1923,82 @@
       errEl.textContent = '';
       const list = load();
       const id = Date.now();
-      list.unshift({ id, name, url });
-      lastAddedId = id;
-      markListForMotion();
+      const item = { id, name, url };
+      list.unshift(item);
       save(list);
-      render();
+      nameEl.value = ''; urlEl.value = '';
+
+      const grid = document.getElementById('bookmark-grid');
+
+      /* 如果当前是空状态，直接全量渲染 */
+      if (list.length === 1) {
+        render();
+        appendMotionFlash(document.getElementById('add-card'), 'motion-flash motion-flash-blue');
+        pulseMotionClass(document.getElementById('btn-add'), 'motion-button-confirm', 460);
+        nameEl.focus();
+        return;
+      }
+
+      /* ── 记录已有卡片位置 ── */
+      const existingCards = Array.from(grid.querySelectorAll('.bookmark-card'));
+      const prevRects = new Map(
+        existingCards.map(card => [card, card.getBoundingClientRect()])
+      );
+
+      /* ── 插入新卡片到列表顶部 ── */
+      const cardHTML = buildCardHTML(item, 0);
+      const temp = document.createElement('div');
+      temp.innerHTML = cardHTML.trim();
+      const newCard = temp.firstChild;
+      newCard.style.setProperty('--float-dur', (4.5 + Math.random() * 3).toFixed(1) + 's');
+      grid.insertBefore(newCard, grid.firstChild);
+
+      /* 入场动画：从上方滑入，从透明到实，带玻璃模糊消散 */
+      newCard.style.opacity = '0';
+      newCard.style.transform = 'translateY(-28px) scale(0.92)';
+      newCard.style.filter = 'blur(8px)';
+      newCard.style.animation = 'none';
+      newCard.offsetHeight;
+      newCard.style.transition = 'opacity .38s cubic-bezier(.18,.86,.24,1), transform .48s cubic-bezier(.22,1,.36,1), filter .42s cubic-bezier(.18,.86,.24,1)';
+      newCard.style.opacity = '1';
+      newCard.style.transform = 'translateY(0) scale(1)';
+      newCard.style.filter = 'blur(0)';
+      newCard.addEventListener('transitionend', function onEnter() {
+        newCard.removeEventListener('transitionend', onEnter);
+        newCard.style.transition = 'opacity .45s var(--spring-soft), transform .55s var(--spring), box-shadow .45s ease, border-color .35s ease, background .4s ease';
+        newCard.style.animation = 'cardFloat ' + newCard.style.getPropertyValue('--float-dur') + ' ' + (0) + 's ease-in-out infinite';
+      }, { once: true });
+
+      /* 蓝光扫过 */
+      appendMotionFlash(newCard, 'motion-flash motion-flash-blue');
+
+      /* ── FLIP：已有卡片下移 ── */
+      existingCards.forEach((card, i) => {
+        const prevRect = prevRects.get(card);
+        const currRect = card.getBoundingClientRect();
+        const dx = prevRect.left - currRect.left;
+        const dy = prevRect.top - currRect.top;
+        if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
+
+        card.style.transition = 'none';
+        card.style.transform = 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px)';
+        card.offsetHeight;
+        card.style.transition = 'transform .42s cubic-bezier(.22,1,.36,1)';
+        card.style.transitionDelay = (i * 0.025) + 's';
+        card.style.transform = '';
+        const cleanup = () => {
+          card.style.transitionDelay = '';
+          card.style.transition = 'opacity .45s var(--spring-soft), transform .55s var(--spring), box-shadow .45s ease, border-color .35s ease, background .4s ease';
+        };
+        card.addEventListener('transitionend', cleanup, { once: true });
+      });
+
+      /* 更新计数徽标 */
+      updateBadge(list.length);
+      playListSettleMotion();
+
       appendMotionFlash(document.getElementById('add-card'), 'motion-flash motion-flash-blue');
       pulseMotionClass(document.getElementById('btn-add'), 'motion-button-confirm', 460);
-      nameEl.value = ''; urlEl.value = '';
       nameEl.focus();
     }
 
@@ -1496,20 +2006,71 @@
     let pendingOpenTimer = null;
     let suppressCardOpenUntil = 0;
 
+    function commitBookmarkDeletion(id, card) {
+      const grid = document.getElementById('bookmark-grid');
+      const remainingCards = Array.from(grid.querySelectorAll('.bookmark-card:not(.motion-removing)'));
+      const previousPositions = new Map(
+        remainingCards.map(item => [item, item.getBoundingClientRect()])
+      );
+      const list = load().filter(item => item.id !== id);
+
+      save(list);
+      if (card && card.isConnected) card.remove();
+
+      if (list.length === 0) {
+        render();
+        return;
+      }
+
+      updateBadge(list.length);
+      remainingCards.forEach((item, i) => {
+        if (!item.isConnected) return;
+        const previous = previousPositions.get(item);
+        const current = item.getBoundingClientRect();
+        const deltaX = previous.left - current.left;
+        const deltaY = previous.top - current.top;
+        if (Math.abs(deltaX) < 0.5 && Math.abs(deltaY) < 0.5) return;
+
+        item.classList.add('motion-shifting');
+        const distance = Math.hypot(deltaX, deltaY);
+        /* 级联延迟：距离越远的卡片延迟越多（0~120ms），营造波纹靠拢效果 */
+        const stagger = Math.min(120, i * 22);
+        const animation = item.animate(
+          [
+            { translate: `${deltaX}px ${deltaY}px`, opacity: 1 },
+            { translate: '0px 0px', opacity: 1 }
+          ],
+          {
+            duration: Math.min(520, 360 + distance * 0.28),
+            easing: 'cubic-bezier(.22,1,.36,1)',
+            fill: 'both',
+            delay: stagger
+          }
+        );
+        const cleanup = () => item.classList.remove('motion-shifting');
+        animation.finished.then(cleanup, cleanup);
+      });
+    }
+
     function deleteBookmark(id) {
       const card = document.getElementById('card-' + id);
       if (card && !card.classList.contains('motion-removing')) {
+        let committed = false;
+        const commit = () => {
+          if (committed) return;
+          committed = true;
+          commitBookmarkDeletion(id, card);
+        };
+
         card.classList.add('motion-removing');
         appendMotionFlash(card, 'motion-flash motion-flash-red');
-        setTimeout(() => {
-          const list = load().filter(item => item.id !== id);
-          markListForMotion();
-          save(list); render();
-        }, 280);
+        card.addEventListener('animationend', event => {
+          if (event.target === card && event.animationName === 'appleCardRemove') commit();
+        }, { once: true });
+        setTimeout(commit, 380);
         return;
       }
       const list = load().filter(item => item.id !== id);
-      markListForMotion();
       save(list); render();
     }
 
@@ -1522,7 +2083,7 @@
     }
 
     function isInCardActionZone(e, card) {
-      const actions = card && card.querySelector('.card-actions');
+      const actions = card && card.querySelector('.btn-delete');
       if (!actions) return false;
       const rect = actions.getBoundingClientRect();
       const padding = 18;
@@ -1591,6 +2152,7 @@
     grid.addEventListener('mousemove', function(e) {
       const card = e.target.closest('.bookmark-card');
       if (!card) return;
+      if (dragState && dragState.moved) return; // 拖拽中禁用 tilt
       const rect = card.getBoundingClientRect();
       card.style.setProperty('--mx', ((e.clientX - rect.left) / rect.width * 100).toFixed(1) + '%');
       card.style.setProperty('--my', ((e.clientY - rect.top) / rect.height * 100).toFixed(1) + '%');
@@ -1617,9 +2179,157 @@
       if (card && card !== rel) resetCard(card);
     });
 
+    /* ═══════════ 长按拖拽排序 ═══════════ */
+    let dragState = null;
+
+    function beginDrag(e) {
+      if (!dragState) return;
+      dragState.moved = true;
+      const card = dragState.card;
+      card.style.transform = '';
+      card.classList.remove('tilted', 'tilt-reset');
+
+      const rect = card.getBoundingClientRect();
+
+      // 创建占位元素，保持 grid 结构不塌陷
+      const placeholder = document.createElement('div');
+      placeholder.className = 'drag-placeholder';
+      placeholder.style.width = rect.width + 'px';
+      placeholder.style.height = rect.height + 'px';
+      card.parentNode.insertBefore(placeholder, card);
+      dragState.placeholder = placeholder;
+
+      // 拖拽卡浮起（fixed），grid 因占位存在不会重排
+      card.classList.add('is-dragging', 'is-drag-ghost');
+      card.style.position = 'fixed';
+      card.style.width = rect.width + 'px';
+      card.style.height = rect.height + 'px';
+      card.style.zIndex = '100';
+      card.style.pointerEvents = 'none';
+      card.style.margin = '0';
+      grid.classList.add('is-reordering');
+      suppressCardOpen(1000);
+      updateDragPosition(e);
+    }
+
+    function updateDragPosition(e) {
+      const card = dragState.card;
+      card.style.left = (e.clientX - dragState.offsetX) + 'px';
+      card.style.top = (e.clientY - dragState.offsetY) + 'px';
+    }
+
+    function reorderIfNeeded(e) {
+      const card = dragState.card;
+      const placeholder = dragState.placeholder;
+      // 拖拽卡已 pointerEvents:none，elementFromPoint 不会命中它
+      const target = document.elementFromPoint(e.clientX, e.clientY);
+      const overCard = target && target.closest('.bookmark-card');
+      if (!overCard || overCard === card || overCard.classList.contains('is-dragging')) return;
+
+      const overRect = overCard.getBoundingClientRect();
+      const insertAfter = (e.clientX - overRect.left) > overRect.width / 2;
+
+      // FLIP First: 记录交换前所有非拖拽卡的位置
+      const cards = Array.from(grid.querySelectorAll('.bookmark-card:not(.is-dragging)'));
+      const rectsBefore = new Map(cards.map(c => [c, c.getBoundingClientRect()]));
+
+      // 仅移动占位（拖拽卡本身 fixed，位置不变）
+      if (insertAfter) overCard.after(placeholder);
+      else overCard.parentNode.insertBefore(placeholder, overCard);
+
+      // FLIP Last + Play: 让位卡片平滑移动
+      cards.forEach(c => {
+        const before = rectsBefore.get(c);
+        if (!before) return;
+        const after = c.getBoundingClientRect();
+        const dx = before.left - after.left;
+        const dy = before.top - after.top;
+        if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
+        c.style.transition = 'none';
+        c.style.transform = `translate(${dx}px, ${dy}px)`;
+        void c.offsetHeight;
+        c.style.transition = 'transform .42s cubic-bezier(.22,1,.36,1)';
+        c.style.transform = '';
+      });
+    }
+
+    function endDrag(e) {
+      if (!dragState || e.pointerId !== dragState.pointerId) return;
+      clearTimeout(dragState.longPressTimer);
+      const card = dragState.card;
+      const placeholder = dragState.placeholder;
+
+      if (dragState.moved && placeholder) {
+        // 把拖拽卡放回占位位置，移除占位
+        placeholder.parentNode.insertBefore(card, placeholder);
+        placeholder.remove();
+
+        // 清除 fixed 相关 inline 样式
+        card.style.position = '';
+        card.style.left = '';
+        card.style.top = '';
+        card.style.width = '';
+        card.style.height = '';
+        card.style.zIndex = '';
+        card.style.pointerEvents = '';
+        card.style.margin = '';
+        card.classList.remove('is-dragging', 'is-drag-ghost');
+        grid.classList.remove('is-reordering');
+
+        // 按 DOM 顺序保存
+        const newOrder = Array.from(grid.querySelectorAll('.bookmark-card'))
+          .map(c => parseInt(c.id.replace('card-', '')));
+        const list = load();
+        const reordered = newOrder.map(id => list.find(b => b.id === id)).filter(Boolean);
+        save(reordered);
+        suppressCardOpen(400);
+      }
+      dragState = null;
+    }
+
+    grid.addEventListener('pointerdown', function(e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      const card = e.target.closest('.bookmark-card');
+      if (!card || card.classList.contains('motion-removing')) return;
+      if (e.target.closest('.btn-delete') || e.target.closest('a')) return;
+      if (dragState) return;
+
+      const rect = card.getBoundingClientRect();
+      dragState = {
+        card,
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        offsetX: e.clientX - rect.left,
+        offsetY: e.clientY - rect.top,
+        cardWidth: rect.width,
+        cardHeight: rect.height,
+        moved: false,
+        longPressTimer: setTimeout(() => beginDrag(e), 400)
+      };
+    });
+
+    grid.addEventListener('pointermove', function(e) {
+      if (!dragState || e.pointerId !== dragState.pointerId) return;
+      // 长按未触发前移动超阈值 → 取消（视为普通滑动/点击）
+      if (!dragState.moved) {
+        if (Math.hypot(e.clientX - dragState.startX, e.clientY - dragState.startY) > 10) {
+          clearTimeout(dragState.longPressTimer);
+          dragState = null;
+        }
+        return;
+      }
+      e.preventDefault();
+      updateDragPosition(e);
+      reorderIfNeeded(e);
+    });
+
+    grid.addEventListener('pointerup', endDrag);
+    grid.addEventListener('pointercancel', endDrag);
+
     /* ═══════════ 全局点击 ═══════════ */
     document.addEventListener('pointerdown', function(e) {
-      if (e.target.closest('.btn-delete, .card-actions')) {
+      if (e.target.closest('.btn-delete')) {
         suppressCardOpen(700);
       }
     }, true);
@@ -1637,7 +2347,7 @@
         deleteBookmark(parseInt(delBtn.getAttribute('data-id'))); return;
       }
       const card = e.target.closest('.bookmark-card');
-      if (card && !e.target.closest('a') && !e.target.closest('button') && !e.target.closest('.card-actions')) {
+      if (card && !e.target.closest('a') && !e.target.closest('button')) {
         if (Date.now() < suppressCardOpenUntil || isInCardActionZone(e, card)) return;
         spawnRipple(e, card);
         const link = card.querySelector('.card-url');
@@ -1666,104 +2376,59 @@
       input.classList.add('input-rippling');
     });
 
-    /* ═══════════ 输入框切换标签栏 ═══════════ */
+    /* ═══════════ GooseHyperGlassCDN bottom-tabs 标签栏 ═══════════ */
     const inputTabs = document.getElementById('input-tabs');
-    const tabIndicator = document.getElementById('input-tab-indicator');
-    let lastTabIndicatorLeft = null;
-    let liquidTabTimer = null;
+    let syncingTabFocus = false;
 
-    function playLiquidTabSwitch(nextLeft, animate) {
-      if (!animate) {
-        lastTabIndicatorLeft = nextLeft;
-        return;
-      }
-      const previousLeft = lastTabIndicatorLeft === null ? nextLeft : lastTabIndicatorLeft;
-      const direction = nextLeft >= previousLeft ? 1 : -1;
-      inputTabs.style.setProperty('--tab-pull', (direction * -9) + 'px');
-      inputTabs.style.setProperty('--tab-push', (direction * 5) + 'px');
-      inputTabs.style.setProperty('--tab-glow-x', (nextLeft + tabIndicator.offsetWidth / 2) + 'px');
-      inputTabs.classList.remove('liquid-switching');
-      void inputTabs.offsetWidth;
-      inputTabs.classList.add('liquid-switching');
-      clearTimeout(liquidTabTimer);
-      liquidTabTimer = setTimeout(() => inputTabs.classList.remove('liquid-switching'), 620);
-      lastTabIndicatorLeft = nextLeft;
-    }
-
-    function moveTabIndicator(animate) {
-      const activeTab = inputTabs.querySelector('.input-tab.active');
-      if (!activeTab) { tabIndicator.style.opacity = '0'; return; }
-      const tabsRect = inputTabs.getBoundingClientRect();
-      const tabRect = activeTab.getBoundingClientRect();
-      const nextLeft = tabRect.left - tabsRect.left;
-
-      if (!animate) {
-        tabIndicator.style.transition = 'none';
-        tabIndicator.getBoundingClientRect();
-      }
-
-      tabIndicator.style.opacity = '1';
-      tabIndicator.style.width = tabRect.width + 'px';
-      tabIndicator.style.height = tabRect.height + 'px';
-      tabIndicator.style.left = nextLeft + 'px';
-      tabIndicator.style.top = (tabRect.top - tabsRect.top) + 'px';
-      playLiquidTabSwitch(nextLeft, animate);
-
-      if (!animate) {
-        tabIndicator.getBoundingClientRect();
-        tabIndicator.style.transition = '';
-      }
-    }
-    inputTabs.addEventListener('click', function(e) {
-      const tab = e.target.closest('.input-tab');
-      if (!tab) return;
-      const targetId = tab.getAttribute('data-target');
-      const input = document.getElementById(targetId);
-      if (!input) return;
-
-      // 更新激活状态
-      inputTabs.querySelectorAll('.input-tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      moveTabIndicator(true);
-
-      // 更新 form-row 状态，触发伸缩动画
-      const formRow = document.querySelector('.form-row');
-      formRow.classList.remove('focus-name', 'focus-url');
-      formRow.classList.add('focus-' + (targetId === 'input-name' ? 'name' : 'url'));
-
-      // 聚焦对应输入框
-      input.focus();
-      input.classList.remove('input-rippling');
-      void input.offsetWidth;
-      input.classList.add('input-rippling');
+    // 配置两个标签：名称、网址
+    requestAnimationFrame(function() {
+      inputTabs.setTabs([[
+        { icon: 'M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z', label: '名称', viewport: 24 },
+        { icon: 'M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z', label: '网址', viewport: 24 }
+      ]]);
     });
 
-    // 监听输入框聚焦事件，同步标签状态 + 伸缩
+    // 监听标签切换事件 → 同步输入框
+    document.addEventListener('lg-statechange', function(e) {
+      if (syncingTabFocus) return;
+      var tabIndex = e.detail.selectedTab;
+      if (tabIndex === undefined) return;
+      var targetId = tabIndex === 0 ? 'input-name' : 'input-url';
+      var input = document.getElementById(targetId);
+      var formRow = document.querySelector('.form-row');
+      formRow.classList.remove('focus-name', 'focus-url');
+      formRow.classList.add('focus-' + (tabIndex === 0 ? 'name' : 'url'));
+      if (input && document.activeElement !== input) {
+        syncingTabFocus = true;
+        input.focus({ preventScroll: true });
+        syncingTabFocus = false;
+      }
+    });
+
+    // 监听输入框聚焦 → 同步标签栏（直接操作内部状态，无延迟）
     document.addEventListener('focusin', function(e) {
-      const input = e.target.closest('#input-name, #input-url');
-      if (!input) return;
-      const targetId = input.id;
-      inputTabs.querySelectorAll('.input-tab').forEach(t => {
-        t.classList.toggle('active', t.getAttribute('data-target') === targetId);
-      });
-      moveTabIndicator(true);
-
-      const formRow = document.querySelector('.form-row');
+      var input = e.target.closest('#input-name, #input-url');
+      if (!input || syncingTabFocus) return;
+      var tabIndex = input.id === 'input-name' ? 0 : 1;
+      syncingTabFocus = true;
+      try {
+        var el = document.getElementById('input-tabs');
+        // 直接设置内部状态 + 触发渲染器切换
+        if (el._state && el._renderer) {
+          el._state.selectedTab = tabIndex;
+          var tabsCount = el._tabsConfig && el._tabsConfig[0] ? el._tabsConfig[0].length : 2;
+          el._renderer.gooseTabSel && el._renderer.gooseTabSel('tabs3', tabIndex, tabsCount);
+        }
+      } catch (_) {}
+      syncingTabFocus = false;
+      var formRow = document.querySelector('.form-row');
       formRow.classList.remove('focus-name', 'focus-url');
-      formRow.classList.add('focus-' + (targetId === 'input-name' ? 'name' : 'url'));
+      formRow.classList.add('focus-' + (tabIndex === 0 ? 'name' : 'url'));
     });
 
-    // 初始化指示器位置 + 默认展开名称输入框
-    requestAnimationFrame(() => {
-      moveTabIndicator(false);
+    // 初始化默认选中名称
+    requestAnimationFrame(function() {
       document.querySelector('.form-row').classList.add('focus-name');
-    });
-
-    // 窗口 resize 时更新指示器
-    let tabResizeTimer;
-    window.addEventListener('resize', () => {
-      clearTimeout(tabResizeTimer);
-      tabResizeTimer = setTimeout(() => moveTabIndicator(false), 150);
     });
 
     /* ═══════════ 启动 ═══════════ */
